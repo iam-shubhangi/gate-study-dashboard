@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="midnight">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GATE Study Dashboard — 25:00</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <!-- Top Bar -->
+    <header class="top-bar glass">
+      <div class="brand">
+        <span class="dot"></span>
+        <h1>GATE Study Dashboard</h1>
+      </div>
+      <div class="theme-switcher" aria-label="Theme Switcher">
+        <button class="theme-btn active" data-set-theme="midnight">Midnight</button>
+        <button class="theme-btn" data-set-theme="forest">Forest</button>
+        <button class="theme-btn" data-set-theme="paper">Warm Paper</button>
+      </div>
+    </header>
+
+    <!-- Main Dashboard Grid -->
+    <main class="dashboard-grid">
+      <!-- Timer Card -->
+      <section class="timer-card glass">
+        <div class="mode-tabs">
+          <button class="mode-btn active" data-minutes="25" data-mode="focus">Focus 25</button>
+          <button class="mode-btn" data-minutes="5" data-mode="short">Short Break 5</button>
+          <button class="mode-btn" data-minutes="15" data-mode="long">Long Break 15</button>
+        </div>
+
+        <div class="ring-wrapper">
+          <svg class="progress-ring" width="240" height="240" viewBox="0 0 240 240">
+            <circle class="ring-bg" cx="120" cy="120" r="106" />
+            <circle class="ring-progress" id="ring-progress" cx="120" cy="120" r="106" />
+          </svg>
+          <div class="timer-overlay">
+            <span id="time-display">25:00</span>
+            <span id="mode-label">Deep Focus</span>
+          </div>
+        </div>
+
+        <div class="timer-controls">
+          <button id="start-pause-btn" class="primary-btn">Start</button>
+          <button id="reset-btn" class="secondary-btn">Reset</button>
+        </div>
+      </section>
+
+      <!-- Task Checklist Panel -->
+      <section class="tasks-card glass">
+        <div class="section-header">
+          <h2>Study Checklist</h2>
+          <span id="task-count">0 tasks</span>
+        </div>
+
+        <form id="task-form" class="task-form">
+          <input
+            type="text"
+            id="task-input"
+            placeholder="e.g., Solve 5 DP problems..."
+            autocomplete="off"
+            required
+          />
+          <select id="subject-select" aria-label="Subject">
+            <option value="DSA">DSA</option>
+            <option value="OS">OS</option>
+            <option value="COA">COA</option>
+            <option value="PDE">PDE</option>
+            <option value="DBMS">DBMS</option>
+            <option value="Other">Other</option>
+          </select>
+          <button type="submit" class="primary-btn add-btn">Add</button>
+        </form>
+
+        <ul id="task-list" class="task-list"></ul>
+      </section>
+    </main>
+
+    <!-- Bottom Stats Bar -->
+    <footer class="stats-bar glass">
+      <div class="stat-item">
+        <span class="stat-value" id="stat-sessions">0</span>
+        <span class="stat-label">Pomodoros Today</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-value" id="stat-minutes">0m</span>
+        <span class="stat-label">Focus Time</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-value" id="stat-streak">0</span>
+        <span class="stat-label">Day Streak</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
